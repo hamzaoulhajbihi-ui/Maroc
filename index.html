@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تراث المغرب العريق</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Tajawal', 'Amiri', sans-serif; }
+    
+    .door-container {
+      perspective: 2000px;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: linear-gradient(135deg, #1a0a00 0%, #2d1810 50%, #1a0a00 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .door-frame {
+      width: 400px;
+      height: 600px;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+    
+    .door-panel {
+      position: absolute;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(180deg, #8B4513 0%, #654321 50%, #4a2c17 100%);
+      transform-style: preserve-3d;
+      transition: transform 2s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 8px solid #d4a574;
+      box-shadow: inset 0 0 50px rgba(0,0,0,0.5), 0 0 30px rgba(0,0,0,0.8);
+    }
+    
+    .door-left {
+      left: 0;
+      transform-origin: left center;
+      border-radius: 20px 0 0 20px;
+    }
+    
+    .door-right {
+      right: 0;
+      transform-origin: right center;
+      border-radius: 0 20px 20px 0;
+    }
+    
+    .door-left.open { transform: rotateY(-110deg); }
+    .door-right.open { transform: rotateY(110deg); }
+    
+    .door-pattern {
+      position: absolute;
+      inset: 20px;
+      background: 
+        repeating-conic-gradient(from 0deg at 50% 50%, #d4a574 0deg 30deg, transparent 30deg 60deg),
+        radial-gradient(circle at center, #8B4513 30%, transparent 31%);
+      background-size: 60px 60px, 30px 30px;
+      opacity: 0.3;
+      border-radius: 10px;
+    }
+    
+    .door-arch {
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 450px;
+      height: 150px;
+      background: linear-gradient(180deg, #d4a574 0%, #b8956e 100%);
+      border-radius: 225px 225px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    
+    .door-arch::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      width: 400px;
+      height: 100px;
+      background: linear-gradient(135deg, #1a0a00 0%, #2d1810 100%);
+      border-radius: 200px 200px 0 0;
+    }
+    
+    .door-knocker {
+      position: absolute;
+      top: 50%;
+      width: 50px;
+      height: 50px;
+      background: radial-gradient(circle at 30% 30%, #ffd700 0%, #b8860b 50%, #8b6914 100%);
+      border-radius: 50%;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.5), inset 0 -5px 10px rgba(0,0,0,0.3);
+      transform: translateY(-50%);
+    }
+    
+    .door-left .door-knocker { right: 20px; }
+    .door-right .door-knocker { left: 20px; }
+    
+    .zellige-pattern {
+      background-image: 
+        linear-gradient(30deg, #c4956a 12%, transparent 12.5%, transparent 87%, #c4956a 87.5%, #c4956a),
+        linear-gradient(150deg, #c4956a 12%, transparent 12.5%, transparent 87%, #c4956a 87.5%, #c4956a),
+        linear-gradient(30deg, #c4956a 12%, transparent 12.5%, transparent 87%, #c4956a 87.5%, #c4956a),
+        linear-gradient(150deg, #c4956a 12%, transparent 12.5%, transparent 87%, #c4956a 87.5%, #c4956a),
+        linear-gradient(60deg, #d4a574 25%, transparent 25.5%, transparent 75%, #d4a574 75%, #d4a574),
+        linear-gradient(60deg, #d4a574 25%, transparent 25.5%, transparent 75%, #d4a574 75%, #d4a574);
+      background-size: 40px 70px;
+      background-position: 0 0, 0 0, 20px 35px, 20px 35px, 0 0, 20px 35px;
+    }
+    
+    .amazigh-pattern {
+      background-image: 
+        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(212, 165, 116, 0.3) 10px, rgba(212, 165, 116, 0.3) 20px),
+        repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(139, 69, 19, 0.2) 10px, rgba(139, 69, 19, 0.2) 20px);
+    }
+    
+    .sahara-pattern {
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 200, 100, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 150, 50, 0.1) 0%, transparent 50%),
+        linear-gradient(180deg, #f4e4c1 0%, #e8d4a8 50%, #dcc496 100%);
+    }
+    
+    .section-card {
+      backdrop-filter: blur(10px);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .section-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    }
+    
+    .fade-in {
+      animation: fadeIn 1s ease-out forwards;
+    }
+    
+    .slide-up {
+      animation: slideUp 0.8s ease-out forwards;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .nav-link {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: #d4a574;
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .star-decoration {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #d4a574;
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      opacity: 0.3;
+    }
+    
+    .geometric-border {
+      border: 4px solid transparent;
+      border-image: repeating-linear-gradient(45deg, #d4a574 0, #d4a574 10px, #8B4513 10px, #8B4513 20px) 4;
+    }
+    
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+    
+    .scroll-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .heritage-item {
+      transition: all 0.4s ease;
+    }
+    
+    .heritage-item:hover {
+      transform: scale(1.05);
+    }
+    
+    .moroccan-star {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, #d4a574 0%, #8B4513 100%);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    }
+    
+    .search-container {
+      position: relative;
+    }
+    
+    .search-results {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      background: rgba(45, 24, 16, 0.98);
+      border-radius: 0 0 12px 12px;
+      max-height: 300px;
+      overflow-y: auto;
+      z-index: 50;
+      display: none;
+    }
+    
+    .search-results.active {
+      display: block;
+    }
+    
+    .search-result-item {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(212, 165, 116, 0.2);
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    .search-result-item:hover {
+      background: rgba(212, 165, 116, 0.2);
+    }
+    
+    .door-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+    
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #1a0a00;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: #d4a574;
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: #b8956e;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-auto bg-gradient-to-b from-amber-950 via-amber-900 to-amber-950"><!-- Door Animation -->
+  <div class="door-container" id="doorContainer">
+   <div class="door-frame">
+    <div class="door-arch"><span class="text-amber-900 font-bold text-2xl z-10 mt-8" style="font-family: 'Amiri', serif;">بسم الله</span>
+    </div>
+    <div class="door-panel door-left" id="doorLeft">
+     <div class="door-pattern"></div>
+     <div class="door-knocker"></div>
+     <div class="absolute inset-x-4 top-1/4 h-32 border-4 border-amber-600/30 rounded-lg"></div>
+     <div class="absolute inset-x-4 bottom-1/4 h-32 border-4 border-amber-600/30 rounded-lg"></div>
+    </div>
+    <div class="door-panel door-right" id="doorRight">
+     <div class="door-pattern"></div>
+     <div class="door-knocker"></div>
+     <div class="absolute inset-x-4 top-1/4 h-32 border-4 border-amber-600/30 rounded-lg"></div>
+     <div class="absolute inset-x-4 bottom-1/4 h-32 border-4 border-amber-600/30 rounded-lg"></div>
+    </div>
+   </div>
+   <p class="absolute bottom-20 text-amber-200/60 text-lg animate-pulse">جارٍ فتح البوابة...</p>
+  </div><!-- Main Content -->
+  <div class="opacity-0 transition-opacity duration-1000" id="mainContent"><!-- Navigation -->
+   <nav class="fixed top-0 right-0 left-0 z-50 bg-gradient-to-b from-amber-950/95 to-amber-950/80 backdrop-blur-md border-b border-amber-700/30">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+     <div class="flex items-center justify-between flex-wrap gap-4">
+      <h1 class="text-2xl font-bold text-amber-200" id="siteTitle" style="font-family: 'Amiri', serif;">🌙 تراث المغرب العريق</h1>
+      <div class="flex items-center gap-6 flex-wrap">
+       <div class="search-container">
+        <div class="relative"><input type="text" id="searchInput" placeholder="ابحث في التراث..." class="bg-amber-900/50 border border-amber-700/50 rounded-full px-5 py-2 pr-12 text-amber-100 placeholder-amber-400/50 focus:outline-none focus:border-amber-500 w-64">
+         <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+         </svg>
+        </div>
+        <div class="search-results" id="searchResults"></div>
+       </div>
+       <div class="flex gap-4"><a href="#intro" class="nav-link text-amber-200 hover:text-amber-100 transition-colors py-2">المقدمة</a> <a href="#andalusian" class="nav-link text-amber-200 hover:text-amber-100 transition-colors py-2">الأندلسي</a> <a href="#amazigh" class="nav-link text-amber-200 hover:text-amber-100 transition-colors py-2">الأمازيغي</a> <a href="#sahara" class="nav-link text-amber-200 hover:text-amber-100 transition-colors py-2">الصحراوي</a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Hero/Intro Section -->
+   <section id="intro" class="min-h-screen pt-24 pb-16 relative overflow-hidden">
+    <div class="star-decoration" style="top: 15%; right: 10%;"></div>
+    <div class="star-decoration" style="top: 25%; left: 15%;"></div>
+    <div class="star-decoration" style="bottom: 30%; right: 20%;"></div>
+    <div class="star-decoration" style="bottom: 20%; left: 10%;"></div>
+    <div class="max-w-6xl mx-auto px-4 pt-16">
+     <div class="text-center mb-16 scroll-reveal">
+      <div class="moroccan-star mx-auto mb-8 float-animation"></div>
+      <h2 class="text-5xl md:text-6xl font-bold text-amber-100 mb-6" id="introTitle" style="font-family: 'Amiri', serif;">مرحباً بكم في المغرب</h2>
+      <p class="text-xl text-amber-200/80 max-w-3xl mx-auto leading-relaxed">أرض الحضارات المتعاقبة والتنوع الثقافي الفريد</p>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8 items-center scroll-reveal">
+      <div class="relative">
+       <div class="absolute -inset-4 bg-gradient-to-r from-amber-600/20 to-amber-800/20 rounded-3xl blur-xl"></div>
+       <div class="relative bg-gradient-to-br from-amber-800/40 to-amber-900/40 rounded-2xl p-8 border border-amber-600/30">
+        <svg class="w-full h-64 mb-6" viewbox="0 0 400 250"><!-- Moroccan Landscape Illustration --> <defs>
+          <lineargradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+           <stop offset="0%" style="stop-color:#1a0a00" />
+           <stop offset="100%" style="stop-color:#8B4513" />
+          </lineargradient>
+          <lineargradient id="mountainGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+           <stop offset="0%" style="stop-color:#654321" />
+           <stop offset="100%" style="stop-color:#4a2c17" />
+          </lineargradient>
+         </defs> <rect fill="url(#skyGrad)" width="400" height="250" /> <!-- Mountains --> <polygon fill="url(#mountainGrad)" points="0,250 100,120 200,180 300,100 400,160 400,250" /> <!-- Mosque Silhouette --> <rect fill="#2d1810" x="150" y="150" width="100" height="100" /> <polygon fill="#2d1810" points="200,100 150,150 250,150" /> <rect fill="#2d1810" x="240" y="120" width="15" height="130" /> <circle fill="#d4a574" cx="247" cy="115" r="8" /> <!-- Moon --> <circle fill="#d4a574" cx="320" cy="60" r="25" /> <circle fill="#1a0a00" cx="330" cy="55" r="20" /> <!-- Stars --> <circle fill="#d4a574" cx="50" cy="40" r="2" /> <circle fill="#d4a574" cx="120" cy="70" r="1.5" /> <circle fill="#d4a574" cx="80" cy="90" r="2" /> <circle fill="#d4a574" cx="350" cy="120" r="1.5" />
+        </svg>
+       </div>
+      </div>
+      <div class="space-y-6">
+       <div class="bg-amber-800/30 rounded-xl p-6 border border-amber-600/20">
+        <h3 class="text-2xl font-bold text-amber-200 mb-4" style="font-family: 'Amiri', serif;">🏛️ حضارة عريقة</h3>
+        <p class="text-amber-100/80 leading-relaxed">يمتد تاريخ المغرب لأكثر من ثلاثة آلاف سنة، شهدت خلالها هذه الأرض تعاقب حضارات عظيمة من الفينيقيين والرومان إلى الممالك الإسلامية المجيدة.</p>
+       </div>
+       <div class="bg-amber-800/30 rounded-xl p-6 border border-amber-600/20">
+        <h3 class="text-2xl font-bold text-amber-200 mb-4" style="font-family: 'Amiri', serif;">🎨 تنوع ثقافي</h3>
+        <p class="text-amber-100/80 leading-relaxed">يتميز المغرب بتنوع ثقافي فريد يجمع بين التراث الأمازيغي الأصيل والموروث الأندلسي الراقي والثقافة الصحراوية الأصيلة.</p>
+       </div>
+       <div class="bg-amber-800/30 rounded-xl p-6 border border-amber-600/20">
+        <h3 class="text-2xl font-bold text-amber-200 mb-4" style="font-family: 'Amiri', serif;">🎵 فنون وموسيقى</h3>
+        <p class="text-amber-100/80 leading-relaxed">تزخر المملكة بتراث موسيقي غني يشمل الطرب الأندلسي والموسيقى الأمازيغية وإيقاعات الكناوة والحسانية.</p>
+       </div>
+      </div>
+     </div>
+     <div class="mt-16 text-center scroll-reveal">
+      <p class="text-amber-300/60 mb-8">استكشف روافد التراث المغربي</p>
+      <div class="flex justify-center gap-4 flex-wrap"><a href="#andalusian" class="bg-gradient-to-r from-amber-700 to-amber-800 hover:from-amber-600 hover:to-amber-700 text-amber-100 px-8 py-3 rounded-full transition-all shadow-lg hover:shadow-xl"> التراث الأندلسي ← </a> <a href="#amazigh" class="bg-gradient-to-r from-amber-800 to-amber-900 hover:from-amber-700 hover:to-amber-800 text-amber-100 px-8 py-3 rounded-full transition-all shadow-lg hover:shadow-xl border border-amber-600/30"> التراث الأمازيغي ← </a> <a href="#sahara" class="bg-gradient-to-r from-amber-900 to-amber-950 hover:from-amber-800 hover:to-amber-900 text-amber-100 px-8 py-3 rounded-full transition-all shadow-lg hover:shadow-xl border border-amber-600/30"> التراث الصحراوي ← </a>
+      </div>
+     </div>
+    </div>
+   </section><!-- Andalusian Heritage Section -->
+   <section id="andalusian" class="min-h-screen py-20 relative zellige-pattern">
+    <div class="absolute inset-0 bg-gradient-to-b from-amber-950/90 via-amber-900/85 to-amber-950/90"></div>
+    <div class="relative max-w-7xl mx-auto px-4">
+     <div class="text-center mb-16 scroll-reveal"><span class="inline-block bg-amber-700/50 text-amber-200 px-6 py-2 rounded-full text-sm mb-6 border border-amber-500/30"> القسم الأول </span>
+      <h2 class="text-5xl font-bold text-amber-100 mb-4" style="font-family: 'Amiri', serif;">🕌 التراث الأندلسي</h2>
+      <p class="text-xl text-amber-200/70 max-w-2xl mx-auto">إرث حضاري عظيم ورثه المغرب من الأندلس المفقودة</p>
+     </div><!-- Architecture -->
+     <div class="mb-20 scroll-reveal">
+      <h3 class="text-3xl font-bold text-amber-200 mb-8 text-center" style="font-family: 'Amiri', serif;">🏰 العمارة الأندلسية</h3>
+      <div class="grid md:grid-cols-3 gap-6">
+       <div class="section-card bg-gradient-to-br from-amber-800/50 to-amber-900/50 rounded-2xl overflow-hidden border border-amber-600/30">
+        <div class="h-48 bg-gradient-to-br from-amber-700/40 to-amber-800/40 flex items-center justify-center">
+         <svg class="w-32 h-32" viewbox="0 0 100 100"><rect fill="#8B4513" x="20" y="40" width="60" height="50" /> <path fill="#d4a574" d="M20,40 Q50,10 80,40 Z" /> <rect fill="#2d1810" x="40" y="55" width="20" height="35" /> <circle fill="#d4a574" cx="50" cy="55" r="10" /> <rect fill="#4a2c17" x="25" y="50" width="10" height="15" /> <rect fill="#4a2c17" x="65" y="50" width="10" height="15" />
+         </svg>
+        </div>
+        <div class="p-6">
+         <h4 class="text-xl font-bold text-amber-200 mb-2">القصور والرياضات</h4>
+         <p class="text-amber-100/70 text-sm">تتميز بالأقواس المدببة والزخارف الجصية والفسيفساء الملونة</p>
+        </div>
+       </div>
+       <div class="section-card bg-gradient-to-br from-amber-800/50 to-amber-900/50 rounded-2xl overflow-hidden border border-amber-600/30">
+        <div class="h-48 bg-gradient-to-br from-amber-700/40 to-amber-800/40 flex items-center justify-center">
+         <svg class="w-32 h-32" viewbox="0 0 100 100"><rect fill="#8B4513" x="35" y="20" width="30" height="70" /> <rect fill="#d4a574" x="30" y="15" width="40" height="10" /> <circle fill="#d4a574" cx="50" cy="10" r="8" /> <rect fill="#2d1810" x="42" y="50" width="16" height="40" /> <path fill="#d4a574" d="M42,50 Q50,40 58,50 Z" /> <rect fill="#654321" x="38" y="25" width="6" height="10" /> <rect fill="#654321" x="56" y="25" width="6" height="10" />
+         </svg>
+        </div>
+        <div class="p-6">
+         <h4 class="text-xl font-bold text-amber-200 mb-2">المآذن الأندلسية</h4>
+         <p class="text-amber-100/70 text-sm">صومعة حسان وجامع القرويين من أبرز المعالم</p>
+        </div>
+       </div>
+       <div class="section-card bg-gradient-to-br from-amber-800/50 to-amber-900/50 rounded-2xl overflow-hidden border border-amber-600/30">
+        <div class="h-48 bg-gradient-to-br from-amber-700/40 to-amber-800/40 flex items-center justify-center">
+         <svg class="w-32 h-32" viewbox="0 0 100 100"><rect fill="#8B4513" x="10" y="30" width="80" height="60" /> <rect fill="#2d1810" x="20" y="40" width="25" height="25" /> <rect fill="#2d1810" x="55" y="40" width="25" height="25" /> <rect fill="#4a7c59" x="35" y="70" width="30" height="20" /> <circle fill="#4a7c59" cx="50" cy="55" r="15" /> <circle fill="#6b9e7d" cx="50" cy="55" r="10" />
+         </svg>
+        </div>
+        <div class="p-6">
+         <h4 class="text-xl font-bold text-amber-200 mb-2">الحدائق والنوافير</h4>
+         <p class="text-amber-100/70 text-sm">حدائق غناء بنوافير رخامية وأشجار البرتقال</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Cuisine -->
+     <div class="mb-20 scroll-reveal">
+      <h3 class="text-3xl font-bold text-amber-200 mb-8 text-center" style="font-family: 'Amiri', serif;">🍽️ المطبخ الأندلسي</h3>
+      <div class="grid md:grid-cols-4 gap-4">
+       <div class="heritage-item bg-amber-800/40 rounded-xl p-6 text-center border border-amber-600/20"><span class="text-4xl mb-3 block">🥘</span>
+        <h4 class="text-lg font-bold text-amber-200">الطاجين</h4>
+        <p class="text-amber-100/60 text-sm mt-2">بالدجاج واللوز والمشماش</p>
+       </div>
+       <div class="heritage-item bg-amber-800/40 rounded-xl p-6 text-center border border-
